@@ -144,10 +144,16 @@ jobs:
           token: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}   # the secret only for a private app repo
           path: src
           persist-credentials: false
+      - name: Qassa files kept out of git (dev flavor)
+        if: inputs.source_repo != ''
+        env:
+          QASSA_DEV_CONFIG: ${{ secrets.QASSA_DEV_CONFIG }}
+          QASSA_ANDROID_FIREBASE: ${{ secrets.QASSA_ANDROID_FIREBASE }}
+        run: bash scripts/qassa/write-config.sh "src/${{ inputs.app_dir }}" android
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/setup-java@v4   # Qassa: AGP 9.3 / Gradle 9.5 need JDK 21
+        with: { distribution: temurin, java-version: "21" }
       - uses: gradle/actions/setup-gradle@v4   # Gradle cache between runs
         with: { cache-read-only: false }
       - uses: actions/cache@v4
@@ -205,6 +211,12 @@ jobs:
           token: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}   # the secret only for a private app repo
           path: src
           persist-credentials: false
+      - name: Qassa files kept out of git (dev flavor)
+        if: inputs.source_repo != ''
+        env:
+          QASSA_DEV_CONFIG: ${{ secrets.QASSA_DEV_CONFIG }}
+          QASSA_IOS_FIREBASE: ${{ secrets.QASSA_IOS_FIREBASE }}
+        run: bash scripts/qassa/write-config.sh "src/${{ inputs.app_dir }}" ios
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - uses: actions/setup-java@v4   # Kotlin Multiplatform builds call Gradle from Xcode
