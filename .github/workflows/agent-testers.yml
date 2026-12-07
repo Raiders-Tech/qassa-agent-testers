@@ -142,6 +142,7 @@ jobs:
           repository: ${{ inputs.source_repo }}
           ref: ${{ inputs.ref }}
           token: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}   # the secret only for a private app repo
+          ssh-key: ${{ secrets.SOURCE_REPO_SSH_KEY }}   # Qassa: read-only deploy key on the app repo
           path: src
           persist-credentials: false
       - name: Qassa files kept out of git (dev flavor)
@@ -209,6 +210,7 @@ jobs:
           repository: ${{ inputs.source_repo }}
           ref: ${{ inputs.ref }}
           token: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}   # the secret only for a private app repo
+          ssh-key: ${{ secrets.SOURCE_REPO_SSH_KEY }}   # Qassa: read-only deploy key on the app repo
           path: src
           persist-credentials: false
       - name: Qassa files kept out of git (dev flavor)
