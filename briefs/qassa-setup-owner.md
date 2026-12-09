@@ -40,26 +40,35 @@ The verification video: this emulator's camera crashes when it records video
 there for you). Wait until the app says it is processed / ready.
 
 ## Your goal, as your persona
-1. Sign up as above and reach the verification screen (step 1 of 3).
-   The account already exists from a previous run: sign in, do not sign up.
-   Previous runs already did step 1 and uploaded ID front, ID back and the
-   selfie: if the app shows them done, do not redo them.
-2. Before filling it, tap "Find work" (under the form). (Already tried once: do it again only to
-   confirm, it is quick.) Look at what it offers,
-   try to apply to one shop listed there, and write down EXACTLY what the app
-   answers (success or the error text). Then come back to the form.
-3. Step 1 — shop profile: shop name `QA Test Shop`, a short bio
-   (`QA test shop for the Qassa team` — your typing tool sends ASCII only),
-   service area 5 km, and pin the location with "use my location" (the phone
-   is in Cairo). Continue.
-4. Step 2 — documents: ID front, ID back, selfie, all from the camera. Skip the
-   optional experience certificate. Record and upload the verification video.
-   Wait until every upload shows as done (the video may take a while to
-   process: wait, do not re-upload unless the app says it failed).
-5. Submit for review and reach step 3 ("under review").
-6. Open the account menu on that screen: note what it offers (sign out,
-   delete…). Sign out, then sign in again with the same account and check the
-   app brings you back to "under review", not to step 1.
+The account already exists. Previous runs already did step 1 (shop profile,
+location pinned) and uploaded ID front, ID back and the selfie. The video was
+uploaded too, but it never became "ready" because of a server setting that is
+now fixed. So this run is mostly about the VIDEO.
+
+1. Sign in (do NOT sign up) with the account above. You land on the
+   verification screen. If it opens at step 1 and step 1 shows as filled,
+   Continue to step 2; only fill step 1 again if the app asks for it
+   (shop name `QA Test Shop`, bio `QA test shop for the Qassa team`, service
+   area 5 km, "use my location").
+2. Do NOT tap "Find work" this time (already confirmed in earlier runs).
+3. Step 2 — documents: ID front, ID back and the selfie should show as done:
+   do not redo them. If one of them is missing, take it from the camera.
+4. Upload the verification video AGAIN, even if the tile shows one already
+   (or shows "processing" / "being prepared"): open the video tile, choose
+   the GALLERY ("من الصور" / from photos) and pick `verification-video`.
+   If the app asks whether to replace the old video, say yes.
+5. Wait for the video to become ready / processed. Check every 30-60 seconds
+   for up to 10 minutes; do not re-upload while it is processing. Write down
+   how long it took, and what the tile said at each check. If after 10
+   minutes it is still not ready, sign out and in once and look at the tile
+   again, then report and stop.
+6. When every upload is done, tap "Submit for review" and reach step 3
+   ("under review"). If the button stays disabled, write down what the screen
+   shows and what is still missing.
+7. On the "under review" screen open the account menu: note what it offers
+   (sign out, delete...). Do NOT delete. Sign out, then sign in again with the
+   same account and check the app brings you back to "under review", not to
+   step 1.
 
 Stop there: approval is done by a person, not by you.
 
