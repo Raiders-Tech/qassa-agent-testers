@@ -64,24 +64,32 @@ adb emu geo fix "${GEO#*,}" "${GEO%,*}" >/dev/null 2>&1   # longitude first
 # `geo fix` alone never reaches an app on these images: it feeds the GPS provider only while
 # something listens to GPS, and an app asking for balanced/medium accuracy gets the fused provider,
 # fed by network location, which the emulator does not have ("last location=null" in dumpsys).
-# Test providers for gps and network (allowed for the shell through mock_location) feed the fused
-# provider directly. Re-sent every 3 s until the run ends, so a fresh request is answered too.
+# Test providers for gps and network feed the fused provider directly. They need the mock_location
+# app-op of the CALLER: adbd runs as root here (the locale step above), and an op granted to
+# com.android.shell does not cover uid 0, so the commands run as the shell uid (su 2000) when su
+# exists, and as plain adb otherwise. A system-server restart drops test providers, so every
+# 3 s the loop grants, adds and sets them again: a fresh request is answered at any time.
 GEO_LOOP=""
+geo_cmd() { adb shell "su 2000 cmd location providers $*" >/dev/null 2>&1 || adb shell "cmd location providers $*" >/dev/null 2>&1; }
 if [ -n "${GEO:-}" ]; then
-  adb shell appops set com.android.shell android:mock_location allow >/dev/null 2>&1
-  for p in gps network; do
-    adb shell cmd location providers add-test-provider "$p" >/dev/null 2>&1
-    adb shell cmd location providers set-test-provider-enabled "$p" true >/dev/null 2>&1
-  done
   ( while true; do
+      adb shell appops set com.android.shell android:mock_location allow >/dev/null 2>&1
       for p in gps network; do
-        adb shell cmd location providers set-test-provider-location "$p" --location "$GEO" >/dev/null 2>&1
+        geo_cmd add-test-provider "$p"
+        geo_cmd set-test-provider-enabled "$p" true
+        geo_cmd set-test-provider-location "$p" --location "$GEO"
       done
       adb emu geo fix "${GEO#*,}" "${GEO%,*}" >/dev/null 2>&1
       sleep 3
     done ) &
   GEO_LOOP=$!
   trap '[ -n "$GEO_LOOP" ] && kill "$GEO_LOOP" 2>/dev/null' EXIT
+  sleep 8
+  if adb shell dumpsys location 2>/dev/null | grep -q 'last location=Location\[fused'; then
+    echo "Location: the fused provider has the persona's position"
+  else
+    echo "Location: the fused provider still has NO position (location features will fail on this run)"
+  fi
 fi
 adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 adb logcat -c; sleep 5
