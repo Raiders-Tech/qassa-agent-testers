@@ -30,13 +30,20 @@ of your documents and a short video, then wait for review.
   testers will use this shop after you.
 
 ## Photos and video
-Every document photo and the video come from the phone's CAMERA (choose
-"camera", not "gallery"). This emulator's camera shows a virtual room: that is
-fine, take the photo of whatever it shows. Record a video of a few seconds.
+Document photos come from the phone's CAMERA (choose "camera", not
+"gallery"). This emulator's camera shows a virtual room: that is fine, take
+the photo of whatever it shows.
+
+The verification video: this emulator's camera crashes when it records video
+(a previous run tried four times). So for the video choose the GALLERY ("من
+الصور") and pick `verification-video` (a 6-second clip with colored bars, put
+there for you). Wait until the app says it is processed / ready.
 
 ## Your goal, as your persona
 1. Sign up as above and reach the verification screen (step 1 of 3).
    The account already exists from a previous run: sign in, do not sign up.
+   Previous runs already did step 1 and uploaded ID front, ID back and the
+   selfie: if the app shows them done, do not redo them.
 2. Before filling it, tap "Find work" (under the form). (Already tried once: do it again only to
    confirm, it is quick.) Look at what it offers,
    try to apply to one shop listed there, and write down EXACTLY what the app

@@ -91,6 +91,19 @@ if [ -n "${GEO:-}" ]; then
     echo "Location: the fused provider still has NO position (location features will fail on this run)"
   fi
 fi
+# Files in gallery/ go into the phone's gallery (videos to Movies, the rest to Pictures), for
+# briefs whose app needs a picture or a video when the emulator camera cannot give one (its
+# video recording crashes on these images). Through /data/local/tmp: adb push straight into
+# /sdcard leaves the file owned by root, which MediaProvider then hides.
+for f in gallery/*; do
+  [ -f "$f" ] || continue
+  case "$f" in *.mp4|*.mov|*.webm) dir=/sdcard/Movies ;; *) dir=/sdcard/Pictures ;; esac
+  name=$(basename "$f")
+  adb push "$f" "/data/local/tmp/$name" >/dev/null 2>&1 \
+    && adb shell "mkdir -p $dir && cp /data/local/tmp/$name $dir/$name && rm /data/local/tmp/$name" >/dev/null 2>&1 \
+    && adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$dir/$name" >/dev/null 2>&1 \
+    && echo "Gallery: $name in $dir"
+done
 adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 adb logcat -c; sleep 5
 # map=changes: what changed since the kept map of this app, with no model. The robot maps the app
