@@ -61,12 +61,25 @@ if [ -n "${NETWORK:-}" ]; then
   fi
 fi
 adb emu geo fix "${GEO#*,}" "${GEO%,*}" >/dev/null 2>&1   # longitude first
-# One fix is not enough: an app asking for a FRESH position (Geolocator.getCurrentPosition) waits for
-# the next update, and a single fix sent before it started listening never comes again, so "use my
-# location" timed out on every try. Re-send the same fix every 3 s until the run ends.
+# `geo fix` alone never reaches an app on these images: it feeds the GPS provider only while
+# something listens to GPS, and an app asking for balanced/medium accuracy gets the fused provider,
+# fed by network location, which the emulator does not have ("last location=null" in dumpsys).
+# Test providers for gps and network (allowed for the shell through mock_location) feed the fused
+# provider directly. Re-sent every 3 s until the run ends, so a fresh request is answered too.
 GEO_LOOP=""
 if [ -n "${GEO:-}" ]; then
-  ( while true; do sleep 3; adb emu geo fix "${GEO#*,}" "${GEO%,*}" >/dev/null 2>&1; done ) &
+  adb shell appops set com.android.shell android:mock_location allow >/dev/null 2>&1
+  for p in gps network; do
+    adb shell cmd location providers add-test-provider "$p" >/dev/null 2>&1
+    adb shell cmd location providers set-test-provider-enabled "$p" true >/dev/null 2>&1
+  done
+  ( while true; do
+      for p in gps network; do
+        adb shell cmd location providers set-test-provider-location "$p" --location "$GEO" >/dev/null 2>&1
+      done
+      adb emu geo fix "${GEO#*,}" "${GEO%,*}" >/dev/null 2>&1
+      sleep 3
+    done ) &
   GEO_LOOP=$!
   trap '[ -n "$GEO_LOOP" ] && kill "$GEO_LOOP" 2>/dev/null' EXIT
 fi
