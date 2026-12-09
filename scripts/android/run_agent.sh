@@ -61,6 +61,15 @@ if [ -n "${NETWORK:-}" ]; then
   fi
 fi
 adb emu geo fix "${GEO#*,}" "${GEO%,*}" >/dev/null 2>&1   # longitude first
+# One fix is not enough: an app asking for a FRESH position (Geolocator.getCurrentPosition) waits for
+# the next update, and a single fix sent before it started listening never comes again, so "use my
+# location" timed out on every try. Re-send the same fix every 3 s until the run ends.
+GEO_LOOP=""
+if [ -n "${GEO:-}" ]; then
+  ( while true; do sleep 3; adb emu geo fix "${GEO#*,}" "${GEO%,*}" >/dev/null 2>&1; done ) &
+  GEO_LOOP=$!
+  trap '[ -n "$GEO_LOOP" ] && kill "$GEO_LOOP" 2>/dev/null' EXIT
+fi
 adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 adb logcat -c; sleep 5
 # map=changes: what changed since the kept map of this app, with no model. The robot maps the app

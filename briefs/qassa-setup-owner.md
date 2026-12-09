@@ -36,12 +36,15 @@ fine, take the photo of whatever it shows. Record a video of a few seconds.
 
 ## Your goal, as your persona
 1. Sign up as above and reach the verification screen (step 1 of 3).
-2. Before filling it, tap "Find work" (under the form). Look at what it offers,
+   The account already exists from a previous run: sign in, do not sign up.
+2. Before filling it, tap "Find work" (under the form). (Already tried once: do it again only to
+   confirm, it is quick.) Look at what it offers,
    try to apply to one shop listed there, and write down EXACTLY what the app
    answers (success or the error text). Then come back to the form.
 3. Step 1 — shop profile: shop name `QA Test Shop`, a short bio
-   (`صالون اختبار لفريق قصّة`), service area 5 km, and pin the location.
-   Continue.
+   (`QA test shop for the Qassa team` — your typing tool sends ASCII only),
+   service area 5 km, and pin the location with "use my location" (the phone
+   is in Cairo). Continue.
 4. Step 2 — documents: ID front, ID back, selfie, all from the camera. Skip the
    optional experience certificate. Record and upload the verification video.
    Wait until every upload shows as done (the video may take a while to
