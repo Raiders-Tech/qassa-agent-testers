@@ -16,9 +16,9 @@ team sees it.
 and `QA Staff` (barber).
 - Booking A: customer Amira, `QA Haircut` with `QA Staff`, Thursday 10 Dec
   1:00 PM, accepted. She came and got her haircut. Her attendance code is
-  `__CODE__`.
+  `7963`.
 - Amira cancelled her Saturday 12 Dec home visit.
-- Amira just booked `QA Haircut` with `QA Manager`, Friday 11 Dec (pending).
+- Amira just booked `QA Haircut` with `QA Manager`, Friday 11 Dec 10:00 AM (pending).
 
 ## Account
 `qa-owner@example.com`, password `Qassa-Test-2026!`. It exists: sign in.
@@ -33,7 +33,7 @@ remove `QA Manager` or yourself; transfer ownership.
 ## Your goal, as your persona
 1. Sign in → barber app.
 2. Find booking A (Thursday 10 Dec 1:00 PM, Amira, QA Staff). Complete it /
-   mark it done, entering the attendance code `__CODE__` when asked. Write
+   mark it done, entering the attendance code `7963` when asked. Write
    down every step and what the app says; its new status.
 3. Find the Friday 11 Dec booking (Amira, QA Manager): ACCEPT it. Write down
    what the app says and its new status.
