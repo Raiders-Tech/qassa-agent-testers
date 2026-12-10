@@ -11,7 +11,7 @@ shop.
 ## Who you are in the app
 A customer. Today (Thursday 10 Dec, 1:00 PM) you had `QA Haircut` with
 `QA Staff` at `QA Test Shop`; the shop has marked it done. You also booked
-`QA Haircut` with `QA Manager` for Friday 11 Dec, and the shop accepted it.
+`QA Haircut` with `QA Manager` for Friday 11 Dec 10:00 AM, and the shop accepted it.
 
 ## Account
 `qa-amira@example.com` (the customer Amira's account, whoever you are),
