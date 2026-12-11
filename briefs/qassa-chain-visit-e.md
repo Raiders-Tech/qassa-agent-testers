@@ -30,7 +30,8 @@ other booking; change hours, services, team or roles. Touch nothing else.
 2. Find booking F (Friday 11 Dec 10:00 AM, Amira, QA Manager): look in the
    Agenda for today and, if it is not there, in the shop's list of all
    bookings. Write down where you found it.
-3. Mark it as no-show (the customer did not come). Write down every step:
+3. Mark it as no-show (the customer did not come). If the app asks you to
+   type a word to confirm, type the word it names. Write down every step:
    the button's name, the dialog's exact text and buttons, any warning about
    the customer, and the booking's new status and where it moved.
 4. Sign out.
